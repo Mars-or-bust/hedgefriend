@@ -1,0 +1,57 @@
+title: "HedgeFriend — Financial Data APIs"
+tagline: "Alternative data, served as REST. SEC EDGAR, XBRL, Form 4, CFTC COT, FRED, and 14+ more sources behind one API key."
+description: >-
+  HedgeFriend is a developer-friendly financial data API for quants, indie
+  traders, and ML pipelines. Pull SEC filings, XBRL financials, insider
+  trades (Form 4), 13-F holdings, CFTC Commitments of Traders, FEMA
+  disasters, Wikipedia attention, Federal Register, congressional trades
+  (STOCK Act), lobbying (LDA), WARN Act layoffs, hiring velocity, GitHub
+  activity, FRED macro indicators, CBOE VIX surface, US Census data, and
+  news sentiment — from a single REST endpoint with one bearer token.
+
+url: "https://hedgefriend.github.io"
+baseurl: ""
+
+# Canonical product URL — used in JSON-LD and CTAs
+project_url: "https://hedgefriend.dev"
+docs_url: "https://hedgefriend.dev/docs"
+data_sources_url: "https://hedgefriend.dev/data-sources"
+pricing_url: "https://hedgefriend.dev/pricing"
+signup_url: "https://hedgefriend.dev/signup"
+
+author:
+  name: "HedgeFriend"
+  url: "https://hedgefriend.dev"
+
+# SEO
+lang: en_US
+locale: en_US
+twitter:
+  card: summary_large_image
+
+# Plugins enabled on GitHub Pages
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+# Use a clean default theme; we override layouts locally.
+theme: minima
+
+# Exclude
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - vendor
+  - .bundle
+
+# SEO keywords surfaced to jekyll-seo-tag
+keywords: >-
+  financial data API, stock market API, SEC EDGAR API, XBRL API,
+  insider trading API, Form 4 API, 13F API, CFTC COT API, alternative
+  data API, FRED macro API, congressional trades API, STOCK Act API,
+  lobbying API, WARN Act API, hiring data API, GitHub activity API,
+  FEMA disasters API, Wikipedia attention API, news sentiment API,
+  quant data API, REST financial API, free financial API
