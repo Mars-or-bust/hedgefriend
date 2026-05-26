@@ -9,8 +9,8 @@ description: >-
   activity, FRED macro indicators, CBOE VIX surface, US Census data, and
   news sentiment — from a single REST endpoint with one bearer token.
 
-url: "https://hedgefriend.github.io"
-baseurl: ""
+url: "https://mars-or-bust.github.io"
+baseurl: "/hedgefriend"
 
 # Canonical product URL — used in JSON-LD and CTAs
 project_url: "https://hedgefriend.dev"

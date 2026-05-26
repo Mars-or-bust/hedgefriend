@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hedgefriend.github.io/sitemap.xml
+Sitemap: https://mars-or-bust.github.io/hedgefriend/sitemap.xml
