@@ -1,0 +1,295 @@
+---
+layout: default
+title: "HedgeFriend — Financial Data APIs for Quants and Builders"
+description: "Developer-friendly REST APIs for SEC EDGAR, XBRL financials, Form 4 insider trades, 13-F holdings, CFTC COT, FRED macro, congressional trades, lobbying, WARN Act layoffs, hiring velocity, GitHub activity, and news sentiment. One bearer token. Free tier."
+permalink: /
+---
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">
+      <span class="dot" aria-hidden="true"></span>
+      v0.2 — 18 data sources live
+    </div>
+
+    <h1 class="display">
+      Alternative data,<br>
+      <span class="accent">served as REST</span>.
+    </h1>
+
+    <p class="lede">
+      Clean APIs for SEC filings, XBRL financials, futures positioning,
+      FEMA disasters, attention metrics, federal regulations, congressional
+      trades, WARN Act layoffs, hiring velocity, GitHub activity, and macro
+      indicators. Built for quants, indie traders, and ML pipelines.
+      No enterprise contracts.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn primary" href="{{ site.signup_url }}">Get an API key <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href="{{ site.docs_url }}">Read the API docs</a>
+    </div>
+
+    <p class="hint">Free tier: 500 requests/day · No credit card required</p>
+
+    <div class="code-window" aria-hidden="false">
+      <div class="inner">
+        <div class="title-bar">
+          <span class="dots"><span></span><span></span><span></span></span>
+          curl
+        </div>
+<pre><span class="tok-com"># register, get your key</span>
+<span class="tok-key">curl</span> -s -X <span class="tok-str">POST</span> https://hedgefriend.dev/v1/auth/register \
+  -H <span class="tok-str">'content-type: application/json'</span> \
+  -d <span class="tok-str">'{"email":"you@example.com"}'</span>
+
+<span class="tok-com"># 30-day Wikipedia attention for $NVDA</span>
+<span class="tok-key">curl</span> -s \
+  -H <span class="tok-str">"Authorization: Bearer $HF_KEY"</span> \
+  <span class="tok-str">'https://hedgefriend.dev/v1/alt/wiki/NVDA?days=30'</span> | <span class="tok-fn">jq</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>SEC EDGAR</span><span>XBRL Financials</span><span>Form 4 Insiders</span>
+    <span>13-F Holdings</span><span>CFTC COT</span><span>FEMA Disasters</span>
+    <span>Wikipedia Attention</span><span>Federal Register</span><span>STOCK Act</span>
+    <span>Lobbying (LDA)</span><span>WARN Act Layoffs</span><span>Hiring Velocity</span>
+    <span>GitHub Activity</span><span>FRED Macro</span><span>CBOE VIX Surface</span>
+    <span>US Census</span><span>News Sentiment</span>
+    <!-- duplicate for seamless loop -->
+    <span>SEC EDGAR</span><span>XBRL Financials</span><span>Form 4 Insiders</span>
+    <span>13-F Holdings</span><span>CFTC COT</span><span>FEMA Disasters</span>
+    <span>Wikipedia Attention</span><span>Federal Register</span><span>STOCK Act</span>
+    <span>Lobbying (LDA)</span><span>WARN Act Layoffs</span><span>Hiring Velocity</span>
+    <span>GitHub Activity</span><span>FRED Macro</span><span>CBOE VIX Surface</span>
+    <span>US Census</span><span>News Sentiment</span>
+  </div>
+</div>
+
+<!-- WHY -->
+<section class="block">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Why HedgeFriend</div>
+      <h2>The signals quants actually use, not another OHLCV proxy.</h2>
+      <p>
+        Most retail finance APIs reshuffle the same price feed. HedgeFriend is
+        built around the alternative data that academic literature has repeatedly
+        shown to be predictive — and that public agencies already publish for free.
+      </p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Primary sources only</h3>
+        <p>SEC EDGAR, CFTC, FEMA, FRED, the Federal Register, state WARN registries. We don't scrape — we pull from the agency.</p>
+      </div>
+      <div class="pillar">
+        <h3>One auth, one shape</h3>
+        <p>A single bearer token. Consistent JSON envelopes. Predictable pagination. No SOAP, no XBRL parsing on your side.</p>
+      </div>
+      <div class="pillar">
+        <h3>Indie-friendly pricing</h3>
+        <p>Plans starting at $0/mo. 500 requests/day forever on the free tier. No procurement, no enterprise contracts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA SOURCES -->
+<section class="block alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Data sources</div>
+      <h2>18 feeds. One key.</h2>
+    </div>
+    <div class="cards">
+      {% assign sources = "
+SEC|EDGAR filings|10-K, 10-Q, 8-K, S-1, and every other SEC filing — with primary-document links.|GET /v1/sec/filings/:cik|minutes
+SEC|XBRL financials|Tagged fundamentals, pre-merged across ASC-606 concept changes.|GET /v1/sec/xbrl/:cik|minutes
+SEC|Form 4 insider trades|Real-time insider buys and sells, with role and USD value.|GET /v1/sec/insider-trades/:ticker|minutes
+SEC|13-F holdings|Institutional positions, deltas, and concentration metrics.|GET /v1/sec/13f/:cik|quarterly
+CFTC|Commitments of Traders|Weekly futures positioning across commercials and specs.|GET /v1/cftc/cot/:contract|weekly
+FRED|Macro indicators|Yields, CPI, unemployment, M2 — any FRED series, date-aligned.|GET /v1/macro/fred/:series|daily
+CBOE|VIX surface|VIX futures curve and term structure for vol-regime analysis.|GET /v1/macro/vix-surface|daily
+Congress|STOCK Act trades|House + Senate stock disclosures, normalized.|GET /v1/gov/congress-trades|daily
+Gov|Lobbying (LDA)|LDA filings with client, lobbyist, issue, and spend.|GET /v1/gov/lobbying|daily
+Gov|Federal Register|Proposed and final agency rules with effective dates.|GET /v1/gov/federal-register|minutes
+Labor|WARN Act layoffs|State-level WARN notices — company, location, headcount.|GET /v1/labor/warn|daily
+Labor|Hiring velocity|Job-posting deltas as a forward demand signal.|GET /v1/labor/hiring/:ticker|daily
+Tech|GitHub activity|Commit / star / contributor velocity for public-co repos.|GET /v1/alt/github/:ticker|daily
+Alt|Wikipedia attention|Daily pageview series — a clean retail-attention proxy.|GET /v1/alt/wiki/:ticker|daily
+FEMA|Disaster declarations|Federal disaster events for cat-bond and insurance modeling.|GET /v1/gov/fema|daily
+Census|US Census|ACS demographics and business patterns for cross-section research.|GET /v1/gov/census|annual
+News|News sentiment|Aggregate per-ticker daily sentiment from a curated corpus.|GET /v1/alt/news-sentiment/:ticker|daily
+Market|Symbols & OHLCV|Reference data and daily bars for cross-referencing signals.|GET /v1/market/ohlcv/:ticker|daily
+" | split: '
+' %}
+      {% for line in sources %}
+        {% assign p = line | split: '|' %}
+        {% if p.size == 5 %}
+        <div class="card">
+          <div class="top">
+            <span class="tag">{{ p[0] }}</span>
+            <span>{{ p[4] }}</span>
+          </div>
+          <h3>{{ p[1] }}</h3>
+          <p>{{ p[2] }}</p>
+          <div class="endpoint">
+            <span class="method">GET</span>
+            <span>{{ p[3] | replace: 'GET ', '' }}</span>
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <p style="margin-top:28px"><a href="{{ site.data_sources_url }}">See all data sources →</a></p>
+  </div>
+</section>
+
+<!-- SAMPLE RESPONSE -->
+<section class="block">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Predictable shapes</div>
+      <h2>JSON that behaves the same on every endpoint.</h2>
+      <p style="margin-top:14px;color:var(--muted)">
+        Every list endpoint returns the same envelope: a <code>data</code> array,
+        a <code>meta</code> block with pagination, and an <code>X-RateLimit-*</code>
+        header on every response. Errors come back as <code>{ error, code }</code>.
+        That's it.
+      </p>
+      <ul>
+        <li>Bearer token auth — no signing, no OAuth dance.</li>
+        <li>ISO-8601 dates. UTC always. Decimals as numbers.</li>
+        <li>Rate limits surfaced via headers. No quota guessing.</li>
+        <li>Cursor pagination designed for bulk historical pulls.</li>
+      </ul>
+    </div>
+    <div class="code-window">
+      <div class="inner">
+        <div class="title-bar">
+          <span class="dots"><span></span><span></span><span></span></span>
+          GET /v1/sec/insider-trades/NVDA
+        </div>
+<pre>{
+  <span class="tok-key">"data"</span>: [
+    {
+      <span class="tok-key">"filing_date"</span>: <span class="tok-str">"2026-04-21"</span>,
+      <span class="tok-key">"reporter"</span>: <span class="tok-str">"Huang, Jen-Hsun"</span>,
+      <span class="tok-key">"role"</span>: <span class="tok-str">"CEO, 10% Owner"</span>,
+      <span class="tok-key">"transaction_code"</span>: <span class="tok-str">"S"</span>,
+      <span class="tok-key">"shares"</span>: <span class="tok-num">120000</span>,
+      <span class="tok-key">"price"</span>: <span class="tok-num">982.41</span>,
+      <span class="tok-key">"value_usd"</span>: <span class="tok-num">117889200</span>
+    }
+  ],
+  <span class="tok-key">"meta"</span>: {
+    <span class="tok-key">"count"</span>: <span class="tok-num">1</span>,
+    <span class="tok-key">"next"</span>: <span class="tok-str">"cursor:eyJpZCI6..."</span>
+  }
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="block alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Pricing</div>
+      <h2>Free for hobbyists. Cheap for everyone else.</h2>
+    </div>
+    <div class="pricing">
+      <div class="tier">
+        <div class="name">Free</div>
+        <div class="price"><span class="num">$0</span><span class="cad">/forever</span></div>
+        <ul>
+          <li>500 requests / day</li>
+          <li>All endpoints</li>
+          <li>Community support</li>
+        </ul>
+        <div class="tier-cta"><a class="btn" href="{{ site.signup_url }}">Start free</a></div>
+      </div>
+      <div class="tier highlight">
+        <div class="name" style="color:var(--accent)">Starter</div>
+        <div class="price"><span class="num">$9</span><span class="cad">/month</span></div>
+        <ul>
+          <li>5,000 requests / day</li>
+          <li>All endpoints</li>
+          <li>Email support</li>
+        </ul>
+        <div class="tier-cta"><a class="btn primary" href="{{ site.signup_url }}">Get Starter</a></div>
+      </div>
+      <div class="tier">
+        <div class="name">Pro</div>
+        <div class="price"><span class="num">$29</span><span class="cad">/month</span></div>
+        <ul>
+          <li>50,000 requests / day</li>
+          <li>All endpoints</li>
+          <li>Priority support</li>
+        </ul>
+        <div class="tier-cta"><a class="btn" href="{{ site.signup_url }}">Get Pro</a></div>
+      </div>
+    </div>
+    <p style="margin-top:24px"><a href="{{ site.pricing_url }}">Compare tiers in detail →</a></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">FAQ</div>
+      <h2>Questions developers ask before signing up.</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What is HedgeFriend?</summary>
+        <p>HedgeFriend is a REST financial data API that consolidates SEC filings, XBRL financials, futures positioning, congressional trades, macro indicators, and alternative datasets behind one bearer-token endpoint.</p>
+      </details>
+      <details>
+        <summary>Is there a free tier?</summary>
+        <p>Yes — 500 requests per day, forever, on every endpoint. No credit card required.</p>
+      </details>
+      <details>
+        <summary>How is this different from Polygon, Alpaca, or Finnhub?</summary>
+        <p>Those are primarily market-data providers. HedgeFriend focuses on the alternative and regulatory data they don't cover: SEC EDGAR, XBRL fundamentals, Form 4 insider trades, 13-F holdings, CFTC COT, congressional trades, lobbying, WARN Act layoffs, Federal Register rules, and more.</p>
+      </details>
+      <details>
+        <summary>What SDKs are supported?</summary>
+        <p>Any HTTP client — plain REST + JSON. Works with curl, Python (requests, httpx), JavaScript (fetch, axios), Go, Rust, and anything else that speaks HTTP.</p>
+      </details>
+      <details>
+        <summary>Can I use this for backtesting and research?</summary>
+        <p>Yes. Endpoints support historical date-range queries and cursor pagination designed for bulk pulls.</p>
+      </details>
+      <details>
+        <summary>How fresh is the data?</summary>
+        <p>SEC and Federal Register endpoints refresh within minutes of new filings. CFTC COT refreshes weekly on release. FRED and macro feeds refresh nightly. Each endpoint's <code>refresh</code> metadata is documented.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="block" style="border-bottom:0">
+  <div class="wrap">
+    <div class="cta-card">
+      <div>
+        <h2>Build with the same data the funds use.</h2>
+        <p>Free tier, 500 requests/day, no credit card. Upgrade only when you outgrow it.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="{{ site.signup_url }}">Get an API key <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>

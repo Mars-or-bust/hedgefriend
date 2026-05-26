@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0f12">
+  <meta name="theme-color" content="#070707">
   <meta name="keywords" content="{{ site.keywords }}">
   <link rel="canonical" href="{{ site.project_url }}">
   {% seo %}
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+  <link rel="preconnect" href="https://hedgefriend.dev">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "HedgeFriend",
-    "applicationCategory": "DeveloperApplication",
+    "applicationCategory": "FinanceApplication",
     "operatingSystem": "Any",
     "url": "{{ site.project_url }}",
     "description": {{ site.description | strip_newlines | jsonify }},
@@ -23,11 +24,7 @@
       { "@type": "Offer", "name": "Starter", "price": "9",  "priceCurrency": "USD" },
       { "@type": "Offer", "name": "Pro",     "price": "29", "priceCurrency": "USD" }
     ],
-    "publisher": {
-      "@type": "Organization",
-      "name": "HedgeFriend",
-      "url": "{{ site.project_url }}"
-    }
+    "publisher": { "@type": "Organization", "name": "HedgeFriend", "url": "{{ site.project_url }}" }
   }
   </script>
   <script type="application/ld+json">
@@ -47,30 +44,31 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="{{ '/' | relative_url }}">HedgeFriend</a>
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand-dot" aria-hidden="true"></span>
+        HedgeFriend
+      </a>
       <nav>
         <a href="{{ site.docs_url }}">Docs</a>
         <a href="{{ site.data_sources_url }}">Data sources</a>
         <a href="{{ site.pricing_url }}">Pricing</a>
-        <a class="cta" href="{{ site.project_url }}">Open site →</a>
+        <a class="cta" href="{{ site.project_url }}">Open app <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    {{ content }}
-  </main>
+  {{ content }}
 
   <footer class="site-footer">
-    <div class="wrap">
+    <div class="wrap row">
+      <p><strong style="color:var(--text)">HedgeFriend</strong> — financial data APIs for quants and builders.</p>
       <p>
-        <strong>HedgeFriend</strong> — financial data APIs for quants and builders.
-        <a href="{{ site.project_url }}">{{ site.project_url | replace: 'https://', '' }}</a>
+        <a href="{{ site.project_url }}">hedgefriend.dev</a> ·
+        <a href="{{ site.docs_url }}">Docs</a> ·
+        <a href="{{ site.data_sources_url }}">Data sources</a> ·
+        <a href="{{ site.pricing_url }}">Pricing</a>
       </p>
-      <p class="muted">
-        © {{ 'now' | date: '%Y' }} HedgeFriend. Data sourced from SEC, CFTC, FRED, FEMA,
-        Federal Register, and other public agencies.
-      </p>
+      <p>© {{ 'now' | date: '%Y' }} HedgeFriend</p>
     </div>
   </footer>
 </body>
