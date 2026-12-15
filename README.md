@@ -5,7 +5,7 @@
 🌐 **Website:** [hedgefriend.dev](https://hedgefriend.dev)
 📘 **Docs:** [hedgefriend.dev/docs](https://hedgefriend.dev/docs)
 📊 **Data sources:** [hedgefriend.dev/data-sources](https://hedgefriend.dev/data-sources)
-💵 **Pricing:** [hedgefriend.dev/pricing](https://hedgefriend.dev/pricing) — free tier 500 req/day
+💵 **Pricing:** [hedgefriend.dev/pricing](https://hedgefriend.dev/pricing) — free tier 1,000 req/day
 🔑 **Sign up:** [hedgefriend.dev/signup](https://hedgefriend.dev/signup)
 
 ---
@@ -77,7 +77,7 @@ Every list endpoint returns the same envelope:
 
 | Plan    | Price        | Daily limit            |
 |---------|--------------|------------------------|
-| Free    | $0 forever   | 500 requests / day     |
+| Free    | $0 forever   | 1,000 requests / day   |
 | Starter | $9 / month   | 5,000 requests / day   |
 | Pro     | $29 / month  | 50,000 requests / day  |
 
@@ -85,7 +85,7 @@ Every list endpoint returns the same envelope:
 
 ## FAQ
 
-**Is there a free tier?** Yes, 500 req/day forever, all endpoints, no card required.
+**Is there a free tier?** Yes, 1,000 req/day forever, all endpoints, no card required.
 
 **How is this different from Polygon / Alpaca / Finnhub?** Those are market-data
 providers. HedgeFriend focuses on the alternative + regulatory data that
